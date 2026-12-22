@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر رُكن</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <div class="header">
+    <h1>🛍️ متجر رُكن</h1>
+    <button id="themeBtn" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+  </div>
+
+  <div class="page">
+
+    <!-- المنتجات -->
+    <div class="main">
+      <input type="text" id="search" oninput="showProducts()" placeholder="🔍 ابحث باسم المنتج...">
+      <div id="productsList"></div>
+    </div>
+
+    <!-- العمود الجانبي -->
+    <div class="side">
+
+      <!-- فورم الإضافة والتعديل -->
+      <div class="box">
+        <h2>إضافة / تعديل منتج</h2>
+        <form id="productForm" onsubmit="saveProduct(event)">
+          <input type="text" id="name" placeholder="اسم المنتج" required>
+          <input type="number" id="price" placeholder="السعر" min="1" required>
+          <input type="file" id="imageFile" accept="image/*">
+          <button id="saveBtn">إضافة</button>
+        </form>
+      </div>
+
+      <!-- السلة -->
+      <div class="box">
+        <h2>🛒 السلة</h2>
+        <div id="cartList"></div>
+        <h3>الإجمالي: <span id="total">0</span> ج.م</h3>
+        <button id="clearBtn" onclick="clearCart()" class="red">إفراغ السلة</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
